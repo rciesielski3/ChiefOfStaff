@@ -108,7 +108,7 @@ npx tsc --noEmit      # Type checking
 ## Deployment
 
 Workflows run automatically via GitHub Actions:
-- `daily-brief.yml` — Executes M3 daily at 02:37 UTC (GitHub may start it later); the data pull request merges after tests (`merge-daily-brief.yml`)
+- `daily-brief.yml` — Executes M3 daily, scheduled for 19:47 UTC (GitHub starts it hours late, so data usually lands overnight); the data pull request merges after tests (`merge-daily-brief.yml`)
 - `export-qa-news.yml` — Exports to the QA News site once the data pull request is merged
 
 All output is committed to the repository for version control.
