@@ -74,6 +74,13 @@ export function assertUniqueArticleIds(articles: Array<Pick<Article, 'id' | 'url
 const DESCRIPTION_MAX_LENGTH = 400;
 const ELLIPSIS = '...';
 
+/** Cut to at most `maxLength` UTF-16 units without leaving a lone high surrogate (half an emoji). */
+function cutAt(text: string, maxLength: number): string {
+  const cut = text.slice(0, maxLength);
+  const lastCode = cut.charCodeAt(cut.length - 1);
+  return lastCode >= 0xd800 && lastCode <= 0xdbff ? cut.slice(0, -1) : cut;
+}
+
 /**
  * Truncate already-cleaned text to at most `maxLength` characters.
  * Prefers the last sentence end (. ! ?) that fits; otherwise cuts at the last
@@ -103,11 +110,8 @@ export function truncateDescription(
   const lastSpace = window.lastIndexOf(' ');
   if (lastSpace > 0) return window.slice(0, lastSpace).trimEnd() + ELLIPSIS;
 
-  // Hard cut: never leave a lone high surrogate at the end.
-  let end = window.length;
-  const lastCode = window.charCodeAt(end - 1);
-  if (end > 0 && lastCode >= 0xd800 && lastCode <= 0xdbff) end--;
-  return window.slice(0, end).trimEnd() + ELLIPSIS;
+  // Hard cut.
+  return cutAt(window, window.length).trimEnd() + ELLIPSIS;
 }
 
 /**
@@ -155,7 +159,7 @@ export function normalizeArticle(raw: RawArticle): Article {
     .replace(/\s+/g, ' ') // Normalize whitespace
     .trim();
 
-  const summary = cleanContent.length > 200 ? cleanContent.substring(0, 200) + '...' : cleanContent;
+  const summary = cleanContent.length > 200 ? cutAt(cleanContent, 200) + ELLIPSIS : cleanContent;
 
   const description = truncateDescription(cleanContent);
 
