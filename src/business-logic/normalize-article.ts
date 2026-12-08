@@ -75,7 +75,7 @@ const DESCRIPTION_MAX_LENGTH = 400;
 const ELLIPSIS = '...';
 
 /** Cut to at most `maxLength` UTF-16 units without leaving a lone high surrogate (half an emoji). */
-function cutAt(text: string, maxLength: number): string {
+export function cutAt(text: string, maxLength: number): string {
   const cut = text.slice(0, maxLength);
   const lastCode = cut.charCodeAt(cut.length - 1);
   return lastCode >= 0xd800 && lastCode <= 0xdbff ? cut.slice(0, -1) : cut;

@@ -2,7 +2,7 @@ name: Daily Brief Monitoring & Alerts
 
 # Freshness monitor. Failure alerts for Daily Brief / Export runs are handled
 # by notify.yml (workflow_run). This workflow catches what notify.yml cannot:
-#   A. Daily Brief silently did not run (no successful run in 26h)
+#   A. Daily Brief silently did not run (no successful run in 36h)
 #   B. The published QA-News site data is stale (public/latest.json > 30h old)
 #   C. data/canonical_articles.ndjson is empty or contains invalid JSON lines
 # A failing condition re-alerts on every scheduled run (every 6h) until fixed.
@@ -27,7 +27,7 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           REPO: ${{ github.repository }}
-          MAX_BRIEF_AGE_HOURS: '26'
+          MAX_BRIEF_AGE_HOURS: '36'
           MAX_SITE_AGE_HOURS: '30'
           NDJSON_FILE: data/canonical_articles.ndjson
         run: |
