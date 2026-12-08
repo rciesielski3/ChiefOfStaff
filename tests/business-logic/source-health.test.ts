@@ -192,6 +192,16 @@ describe('formatSourceHealthReport', () => {
       expect(row.length).toBeLessThan(140);
       expect(row.endsWith('…)')).toBe(true);
     });
+
+    it('does not split an emoji when shortening the error', () => {
+      const long = new Map<string, FeedCheck>([
+        ['Blocked', { ok: false, error: 'x'.repeat(78) + '\u{1F9E9}' + ' more' }],
+      ]);
+
+      expect(formatSourceHealthReport(report, long)).toContain(
+        `(fetch failed: ${'x'.repeat(78)}…)`,
+      );
+    });
   });
 });
 

@@ -12,6 +12,7 @@
  */
 
 import { RETENTION_DAYS } from './article-store';
+import { cutAt } from './normalize-article';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 
@@ -106,7 +107,7 @@ function day(iso: string): string {
 
 function shortError(error: string): string {
   const oneLine = error.replace(/\s+/g, ' ').trim();
-  return oneLine.length > MAX_ERROR_LENGTH ? oneLine.slice(0, MAX_ERROR_LENGTH - 1) + '…' : oneLine;
+  return oneLine.length > MAX_ERROR_LENGTH ? cutAt(oneLine, MAX_ERROR_LENGTH - 1) + '…' : oneLine;
 }
 
 function zeroRow(entry: SourceHealthEntry, check: FeedCheck | undefined): string {
