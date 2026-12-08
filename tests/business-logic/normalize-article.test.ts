@@ -116,6 +116,18 @@ describe('normalizeArticle', () => {
     expect(normalized.summary.endsWith('...')).toBe(true);
   });
 
+  it('should not split an emoji at the summary cut', () => {
+    const normalized = normalizeArticle({
+      title: 'Emoji release',
+      link: 'https://example.com/emoji',
+      content: 'A'.repeat(199) + '\u{1F9E9}' + ' more text',
+      pubDate: '2026-12-01T00:00:00Z',
+      source: 'Example Releases',
+    });
+
+    expect(normalized.summary).toBe('A'.repeat(199) + '...');
+  });
+
   it('should preserve full summary if less than 200 chars', () => {
     const article = {
       ...mockRawArticle,
